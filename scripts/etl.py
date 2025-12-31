@@ -1,5 +1,8 @@
 import pandas as pd
 from pathlib import Path
+from sqlalchemy import create_engine
+import os
+from dotenv import load_dotenv
 
 RAW_PATH = Path("data/raw")
 PROCESSED_PATH = Path("data/processed")
@@ -81,27 +84,35 @@ def create_user_item_interactions(events: pd.DataFrame) -> pd.DataFrame:
     return interactions
 
 
-def save_outputs(events, transactions, interactions, item_properties):
-    PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
+load_dotenv()  
 
-    events.to_csv(PROCESSED_PATH / "events_clean.csv", index=False)
-    transactions.to_csv(PROCESSED_PATH / "transactions.csv", index=False)
-    interactions.to_csv(PROCESSED_PATH / "user_item_interactions.csv", index=False)
-    item_properties.to_csv(PROCESSED_PATH / "item_properties_clean.csv", index=False)
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_HOST = os.getenv("DB_HOST")
+DB_PORT = os.getenv("DB_PORT")
+DB_NAME = os.getenv("DB_NAME")
 
+engine = create_engine(
+    f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+)
+
+def save_to_postgres(events, transactions, interactions, item_properties):
+    events.to_sql("events_clean", engine, if_exists="replace", index=False)
+    transactions.to_sql("transactions", engine, if_exists="replace", index=False)
+    interactions.to_sql("user_item_interactions", engine, if_exists="replace", index=False)
+    item_properties.to_sql("item_properties", engine, if_exists="replace", index=False)
+
+    print("Data loaded into PostgreSQL successfully.")
 
 def main():
     events, item_properties, categories = load_raw_data()
-
     events = clean_events(events)
     item_properties = clean_item_properties(item_properties)
 
     transactions = create_transactions(events)
     interactions = create_user_item_interactions(events)
 
-    save_outputs(events, transactions, interactions, item_properties)
-
-    print("ETL completed successfully")
+    save_to_postgres(events, transactions, interactions, item_properties)
 
 
 if __name__ == "__main__":
