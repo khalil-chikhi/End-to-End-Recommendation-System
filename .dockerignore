@@ -1,0 +1,15 @@
+.git
+.gitignore
+__pycache__/
+.ipynb_checkpoints/
+*.ipynb
+
+data/
+postgres-data/
+artifacts/
+venv/
+.env
+
+*.parquet
+*.csv
+*.log
