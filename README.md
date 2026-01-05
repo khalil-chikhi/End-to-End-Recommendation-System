@@ -66,12 +66,11 @@ Evaluation results (capped interactions, per-user split):
 
 ## 🐳 Running with Docker
 
-````bash
 # Build the image:
-docker build -t retailrocket-recommender .
+```bdocker build -t retailrocket-recommender .```
 
 $ Run the container:
-docker run -p 8080:8080 retailrocket-recommender
+```docker run -p 8080:8080 retailrocket-recommender```
 
 # Access the API:
 http://127.0.0.1:8080/health
