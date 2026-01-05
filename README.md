@@ -67,16 +67,20 @@ Evaluation results (capped interactions, per-user split):
 ## 🐳 Running with Docker
 
 # Build the image:
-```bdocker build -t retailrocket-recommender .```
-
+```bash
+bdocker build -t retailrocket-recommender .
+```
 # Run the container:
-```docker run -p 8080:8080 retailrocket-recommender```
+```bash
+docker run -p 8080:8080 retailrocket-recommender
+```
 
 # Access the API:
-```http://127.0.0.1:8080/health``` n/
-```http://127.0.0.1:8080/recommend/388556?k=5```
-```http://127.0.0.1:8080/metrics```
-
+```bash
+```http://127.0.0.1:8080/health
+```http://127.0.0.1:8080/recommend/388556?k=5
+```http://127.0.0.1:8080/metrics
+```
 ## 🧩 Tech Stack
 
 Python, NumPy, Pandas, SciPy
@@ -94,4 +98,3 @@ Git
 ## 📌 Notes
 
 This project is designed to mirror real-world machine learning systems, emphasizing correctness, reproducibility, and deployability rather than model complexity.
-````
