@@ -16,31 +16,28 @@ It covers the full lifecycle from data processing and offline evaluation to API-
 
 ---
 
-## 🗂 Project Structure
+## Project Structure
 
-.
-├── notebooks/
-│ ├── eda.ipynb
-│ ├── feature_engineering.ipynb
-│ ├── item_based_cf.ipynb
-│ ├── baseline_recommender.ipynb
-│ └── evaluation.ipynb
-│
-├── src/
-│ ├── recommender/
-│ │ └── service.py
-│ └── api/
-│ └── main.py
-│
-├── artifacts/
-│ ├── user_encoder.joblib
-│ ├── item_encoder.joblib
-│ ├── item_similarity.joblib
-│ └── user_item_matrix.joblib
-│
-├── Dockerfile
-├── requirements.txt
-└── README.md
+*   **`/notebooks`**: Jupyter notebooks for exploration, feature engineering, modeling, and evaluation.  
+    *   `eda.ipynb`: Exploratory data analysis.  
+    *   `feature_engineering.ipynb`: Feature creation and preprocessing.  
+    *   `item_based_cf.ipynb`: Implementation of item-based collaborative filtering.  
+    *   `baseline_recommender.ipynb`: Baseline recommendation models.  
+    *   `evaluation.ipynb`: Model evaluation and metrics calculation.  
+*   **`/src`**: Source code for the recommendation system and API.  
+    *   `/recommender`: Recommender system logic.  
+        *   `service.py`: Functions and classes for generating recommendations.  
+    *   `/api`: API endpoints for serving recommendations.  
+        *   `main.py`: FastAPI application entry point.  
+*   **`/artifacts`**: Serialized models, encoders, and matrices.  
+    *   `user_encoder.joblib`: Saved user encoder.  
+    *   `item_encoder.joblib`: Saved item encoder.  
+    *   `item_similarity.joblib`: Item similarity matrix.  
+    *   `user_item_matrix.joblib`: User–item interaction matrix.  
+*   **`Dockerfile`**: Docker configuration for containerizing the application.  
+*   **`requirements.txt`**: Python dependencies.  
+*   **`README.md`**: Project documentation.  
+
 
 ---
 
@@ -53,7 +50,7 @@ Evaluation results (capped interactions, per-user split):
 
 | Metric  | @5     | @10    | @20    |
 | ------- | ------ | ------ | ------ |
-| Recall  | —      | 0.1306 | 0.1856 |
+| Recall  | 0.0897 | 0.1306 | 0.1856 |
 | HitRate | 0.0670 | 0.0994 | 0.1431 |
 | NDCG    | 0.0149 | 0.0120 | 0.0120 |
 
