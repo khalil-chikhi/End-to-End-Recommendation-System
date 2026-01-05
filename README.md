@@ -78,7 +78,11 @@ docker run -p 8080:8080 retailrocket-recommender
 # Access the API:
 ```bash
 http://127.0.0.1:8080/health
+```
+```bash
 http://127.0.0.1:8080/recommend/388556?k=5
+```
+```bash
 http://127.0.0.1:8080/metrics
 ```
 ## 🧩 Tech Stack
