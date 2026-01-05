@@ -73,11 +73,11 @@ Evaluation results (capped interactions, per-user split):
 ```docker run -p 8080:8080 retailrocket-recommender```
 
 # Access the API:
-```http://127.0.0.1:8080/health```
+```http://127.0.0.1:8080/health``` n/
 ```http://127.0.0.1:8080/recommend/388556?k=5```
 ```http://127.0.0.1:8080/metrics```
 
-🧩 Tech Stack
+## 🧩 Tech Stack
 
 Python, NumPy, Pandas, SciPy
 
@@ -91,7 +91,7 @@ PostgreSQL
 
 Git
 
-📌 Notes
+## 📌 Notes
 
 This project is designed to mirror real-world machine learning systems, emphasizing correctness, reproducibility, and deployability rather than model complexity.
 ````
